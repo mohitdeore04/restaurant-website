@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Reservations - Aurelia{% endblock %}
+
+{% block content %}
+<section class="admin-section">
+    <div class="container">
+        <div class="admin-header">
+            <h2>RESERVATIONS DASHBOARD</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="reservations-table-container">
+            {% if reservations %}
+            <table class="reservations-table">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Guests</th>
+                        <th>Special Requests</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for res in reservations %}
+                    <tr>
+                        <td><strong>{{ res.res_date }}</strong><br><span class="muted-text">{{ res.res_time }}</span></td>
+                        <td>{{ res.name }}<br><span class="muted-text">{{ res.email }}</span></td>
+                        <td>{{ res.phone }}</td>
+                        <td>{{ res.guests }}</td>
+                        <td>{{ res.special_requests or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <p>No reservations have been made yet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

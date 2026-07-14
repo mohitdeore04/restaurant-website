@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-content">
+        <h2 class="animate-fade-in-up">EXQUISITE CULINARY<br>ARTISTRY</h2>
+        <p class="animate-fade-in-up delay-1">A Journey of Taste and Elegance</p>
+        <a href="#reservations" class="btn btn-gold animate-fade-in-up delay-2">MAKE A RESERVATION</a>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about-section">
+    <div class="container text-center">
+        <h2>ABOUT AURELIA</h2>
+        <div class="gold-divider"></div>
+        <p class="about-text">Discover a world where flavors harmonize and dining is an experience.<br>We source the finest ingredients to create unforgettable culinary moments.</p>
+        <a href="{{ url_for('menu') }}" class="btn btn-outline">LEARN MORE</a>
+    </div>
+</section>
+
+<!-- Cuisine Showcase Section -->
+<section class="cuisine-section">
+    <div class="container">
+        <h2 class="text-center">OUR CUISINE</h2>
+        <div class="gold-divider center"></div>
+        <div class="cuisine-grid">
+            <div class="cuisine-card">
+                <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1544025162-811114bd4b20?w=800&q=80');"></div>
+                <div class="cuisine-info">
+                    <h3>Wagyu Beef</h3>
+                    <p>Signature marbled wagyu with truffle demi-glace and seasonal greens.</p>
+                </div>
+            </div>
+            <div class="cuisine-card">
+                <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1559742811-822873691df8?w=800&q=80');"></div>
+                <div class="cuisine-info">
+                    <h3>Lobster Tail</h3>
+                    <p>Butter-poached lobster tail with saffron risotto and micro herbs.</p>
+                </div>
+            </div>
+            <div class="cuisine-card">
+                <div class="img-placeholder" style="background-image: url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&q=80');"></div>
+                <div class="cuisine-info">
+                    <h3>Seared Scallops</h3>
+                    <p>Pan-seared sea scallops served with caviar and cauliflower purée.</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="{{ url_for('menu') }}" class="btn btn-outline">VIEW FULL MENU</a>
+        </div>
+    </div>
+</section>
+
+<!-- Reservations Section -->
+<section id="reservations" class="reservation-section">
+    <div class="container text-center">
+        <h2>RESERVATIONS</h2>
+        <div class="gold-divider center"></div>
+        <p class="mb-4">Interactive booking for date, time, and guests.</p>
+        
+        <div class="reservation-form-container">
+            <div id="reservation-alert" class="alert hidden"></div>
+            <form id="reservation-form" class="reservation-form">
+                <div class="form-row">
+                    <input type="text" id="res-name" placeholder="Full Name" required class="form-input">
+                    <input type="tel" id="res-phone" placeholder="Phone Number" required class="form-input">
+                </div>
+                <div class="form-row">
+                    <input type="email" id="res-email" placeholder="Email Address" class="form-input">
+                    <select id="res-guests" required class="form-input">
+                        <option value="" disabled selected>Guests</option>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5 People</option>
+                        <option value="6">6+ People</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input type="date" id="res-date" required class="form-input">
+                    <select id="res-time" required class="form-input">
+                        <option value="" disabled selected>Time</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <textarea id="res-requests" placeholder="Special Requests (Optional)" class="form-input" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold btn-block" id="submit-btn">BOOK TABLE</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

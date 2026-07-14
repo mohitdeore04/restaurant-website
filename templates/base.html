@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Aurelia Fine Dining{% endblock %}</title>
+    <meta name="description" content="Aurelia Fine Dining - A Journey of Taste and Elegance">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <h1>AURELIA</h1>
+                <span>— Fine Dining —</span>
+            </a>
+            <nav class="nav-links">
+                <a href="{{ url_for('index') }}">HOME</a>
+                <a href="{{ url_for('menu') }}">MENU</a>
+                <a href="{{ url_for('index') }}#reservations" class="nav-reserve">RESERVATIONS</a>
+                <a href="{{ url_for('index') }}#about">ABOUT</a>
+                <a href="#footer">CONTACT</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Menu">&#9776;</button>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer id="footer" class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>+1 (123) 128 390</p>
+                <p>aurelia@finedining.com</p>
+                <p>123 Culinary Blvd, New York, NY 10001</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <p>Mon - Thu: 5:00 PM - 10:00 PM</p>
+                <p>Fri - Sat: 5:00 PM - 11:30 PM</p>
+                <p>Sun: Closed</p>
+            </div>
+            <div class="footer-section social">
+                <h3>Social Us</h3>
+                <div class="social-links">
+                    <a href="#">Fb</a>
+                    <a href="#">Ig</a>
+                    <a href="#">Tw</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © Aurelia Fine Dining 2024. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
